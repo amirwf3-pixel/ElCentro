@@ -50,32 +50,40 @@ end
 figure(1); clf; hold on; set(gca, 'XScale', 'log', 'YScale', 'log');
 set(gcf, 'Position', [120 60 720 720]);
 
-for s = [0.1:0.1:0.9 1:9 10:10:100]                            % Sv = const
+for s = [0.1 0.15 0.2:0.1:0.9 1 1.5 2:9 10 15 20:10:90 100]   % Sv = const (paper set)
     loglog([0.01 10], s*[1 1], '-', 'Color', [.82 .82 .82], 'LineWidth', 0.5);
 end
 for e = -4:2                                                   % Sv = 2*pi*Sd/T, Sd in inches
-    for s = 1:9
+    for s = [1 1.5 2 3 4 5 6 7 8 9]
         Sd = s*10^e;
         a1 = max(0.01, 2*pi*Sd/100);  a2 = min(10, 2*pi*Sd/0.1);       % clip to frame
         if a2 > a1
             loglog([a1 a2], 2*pi*Sd./[a1 a2], '-', 'Color', [.82 .82 .82], 'LineWidth', 0.5);
             if any(s == [1 2 4 6 8])                               % scan's label set
-                text(sqrt(a1*a2), 2*pi*Sd/sqrt(a1*a2), sprintf('%.4g', Sd), 'Rotation', -45, ...
-                    'Color', [.45 .45 .45], 'FontSize', 8, 'HorizontalAlignment', 'center');
+                lb = sprintf('%.4g', Sd);  xm = sqrt(a1*a2);  ym = 2*pi*Sd/xm;
+                r = 0.011*numel(lb) + 0.02;                      % keep label inside frame
+                if xm*10^(-r) >= 0.01 && xm*10^r <= 10 && ym*10^(-r) >= 0.1 && ym*10^r <= 100
+                    text(xm, ym, lb, 'Rotation', -45, 'Color', [.45 .45 .45], ...
+                        'FontSize', 8, 'HorizontalAlignment', 'center');
+                end
             end
         end
     end
 end
 for e = -4:2                                                   % Sv = Sa*T/(2*pi), Sa in g
-    for s = 1:9
+    for s = [1 1.5 2 3 4 5 6 7 8 9]
         Sa = s*10^e;
         a1 = max(0.01, 0.1*2*pi/(Sa*386.4));                            % clip to frame
         a2 = min(10, 100*2*pi/(Sa*386.4));
         if a2 > a1
             loglog([a1 a2], Sa*386.4*[a1 a2]/(2*pi), '-', 'Color', [.82 .82 .82], 'LineWidth', 0.5);
             if any(s == [1 2 4 6 8])
-                text(sqrt(a1*a2), Sa*386.4*sqrt(a1*a2)/(2*pi), sprintf('%.4g', Sa), 'Rotation', 45, ...
-                    'Color', [.45 .45 .45], 'FontSize', 8, 'HorizontalAlignment', 'center');
+                lb = sprintf('%.4g', Sa);  xm = sqrt(a1*a2);  ym = Sa*386.4*xm/(2*pi);
+                r = 0.011*numel(lb) + 0.02;                      % keep label inside frame
+                if xm*10^(-r) >= 0.01 && xm*10^r <= 10 && ym*10^(-r) >= 0.1 && ym*10^r <= 100
+                    text(xm, ym, lb, 'Rotation', 45, 'Color', [.45 .45 .45], ...
+                        'FontSize', 8, 'HorizontalAlignment', 'center');
+                end
             end
         end
     end
@@ -85,8 +93,9 @@ loglog(T, Sv, 'k', 'LineWidth', 1.6);   % the six spectra (0.0 ... 10.0 %)
 
 set(gca, 'XTick', [0.01 0.02 0.04 0.06 0.08 0.1 0.2 0.4 0.6 0.8 1 2 4 6 8 10]);
 set(gca, 'YTick', [0.1 0.2 0.4 0.6 0.8 1 2 4 6 8 10 20 40 60 80 100]);
-set(gca, 'XScale', 'log', 'YScale', 'log', 'XMinorTick', 'on', 'YMinorTick', 'on');
-axis([0.01 10 0.1 100]); axis square; box on;
+set(gca, 'XScale', 'log', 'YScale', 'log', 'XMinorTick', 'on', 'YMinorTick', 'on', 'TickDir', 'out');
+axis([0.01 10 0.1 100]); axis square; box off;
+loglog([0.01 10 10], [100 100 0.1], 'k-', 'LineWidth', 0.5);     % frame; no top ticks (as in scan)
 
 for yv = [0.1 0.2 0.4 0.6 0.8 1 2 4 6 8 10 20 40 60 80 100]    % right-edge labels (as in scan)
     text(10.08, yv, sprintf('%.4g', yv), 'FontSize', 8, 'VerticalAlignment', 'middle');
