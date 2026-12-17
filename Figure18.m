@@ -2,7 +2,15 @@
 clear; clc; close all;
 
 % --- record: column 1 = time (s), column 2 = acceleration (g) ---
-data = load('elcentro_NS.txt');
+% input is resolved next to this script, not in the MATLAB current folder
+d = fileparts(mfilename('fullpath'));
+if isempty(d), d = pwd; end
+f = fullfile(d, 'elcentro_NS.txt');
+if exist(f, 'file') ~= 2
+    error('ElCentro:missingInput', ...
+        'Input file not found: %s. Keep elcentro_NS.txt in the same folder as Figure18.m.', f);
+end
+data = load(f);
 t  = data(:,1);
 ag = data(:,2)*386.4;                  % g -> in/s^2
 
