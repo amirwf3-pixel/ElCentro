@@ -25,10 +25,13 @@ SOFTWARE.
 Scope note (addition; not part of the MIT license text above):
 
 This license covers ONLY the repository owner's original works in this
-repository — the MATLAB code (Figure18.m) and the documentation (README.md,
-METHOD.md, .gitignore). It does NOT cover the accelerogram waveform data
-files (elcentro_NS.txt, elcentro.txt, elcentro_EW (1).txt,
-elcentro_UP (1).txt) or any other third-party works. Those data files are
-redistributed as attributed copies of publicly distributed records (see
-README, "License, attribution and provenance"); their redistribution terms
-remain unconfirmed and are outside the scope of this license.
+repository — the MATLAB code (Figure18.m) and the project documentation
+(README.md, METHOD.md, .gitignore). It does NOT cover the accelerogram
+waveform data files (elcentro_NS.txt, elcentro.txt, elcentro_EW (1).txt,
+elcentro_UP (1).txt) or any other third-party works.
+
+The waveform data files are NOT part of the current repository tree. Their
+redistribution terms remain unconfirmed, and no license or rights claim of
+any kind is made for them (see README, "Data provenance and rights status").
+The data files may still be present in older Git commits, because the Git
+history of this repository has not been rewritten.
