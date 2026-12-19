@@ -18,6 +18,7 @@ tool in earthquake engineering.
 | `Figure18.m` | The MATLAB script — **required to run** |
 | `elcentro_NS.txt` | Input accelerogram used by the script — **required**: 2688 samples, Δt = 0.02 s, t = 0–53.74 s; column 1 = time (s), column 2 = acceleration (g) |
 | `METHOD.md` | Technical documentation: method, discretization, units, validation, limitations |
+| `LICENSE` | MIT license — covers the owner's code and documentation only (not the data files) |
 | `elcentro.txt`, `elcentro_EW (1).txt`, `elcentro_UP (1).txt` | Other components/versions of the record archive — **not used** by the script (provenance: see below) |
 
 Only `Figure18.m` + `elcentro_NS.txt` are needed to run the project.
@@ -84,9 +85,9 @@ values finite and positive. Maximum SDOF displacement u_max (in) at ζ = 2 %:
 
 ## License, attribution and provenance
 
-**Code and documentation.** No license file is included: by default `Figure18.m` and the
-documentation remain all-rights-reserved pending the author's explicit licensing decision.
-Recommended: add a license (e.g. MIT) scoped to the code and documentation only.
+**Code and documentation.** Released under the **MIT License** — see [`LICENSE`](LICENSE)
+(`Copyright (c) 2026 amirwf3-pixel`). The license covers only the repository owner's original
+code and documentation (`Figure18.m`, `README.md`, `METHOD.md`, `.gitignore`).
 
 **Input data.** The four waveform files are copies of publicly distributed data files from
 <http://www.vibrationdata.com/elcentro.htm> (El Centro, 18 May 1940, components NS/EW/UP, time (s)
@@ -103,6 +104,8 @@ and acceleration (g)), established by exact data comparison:
   t = 31.18 s).
 
 No explicit redistribution license was found on the distribution page; attribution is given here.
+**The waveform data files are outside the scope of the MIT license** (`LICENSE`); their
+redistribution terms remain unconfirmed.
 
 **Removed course materials.** The scanned reference figure (`Figure 18.png`) and the lecture-notes
 PDF (`طیف ترکیبی.pdf`) were third-party course material (the professor's lecture notes), used
