@@ -6,6 +6,11 @@ assumption or limitation.
 ## 1. Input record
 
 - File: `elcentro_NS.txt` — 1940 El Centro earthquake, North–South component.
+- **Provenance** (established by exact data comparison): byte-identical to `elcentro_NS.dat`
+  distributed at <http://www.vibrationdata.com/elcentro.htm> (2688/2688 samples equal,
+  max |Δ| = 0; only line endings differ). That page credits PEER
+  (<http://peer.berkeley.edu/research/motions/>) and CIT-SMARTS (Caltech EERL) as the original
+  source; data type "Corrected".
 - **Verified** from the file: 2688 samples, t = 0 … 53.74 s, Δt = 0.02 s; column 1 = time (s),
   column 2 = acceleration (g); PGA = 0.3487 g at t = 2.12 s.
 - The script uses the file exactly as provided — **no** baseline correction, filtering, or other
@@ -62,9 +67,11 @@ the 386.4 unit convention, and the response extraction.
 
 ## 6. Known limitation: amplitude difference vs the scanned reference
 
-- Independent, grid-calibrated digitization of `Figure 18.png` (performed without any
-  computed-spectrum tracking prior) gives **drawn / computed ≈ 0.46–0.51 ± 0.11** over T = 0.1–2 s
-  (per-ζ means 0.43–0.50). The drawn curves end at T ≈ 3.2 s; no curves are drawn at T ≥ 4 s.
+- Independent, grid-calibrated digitization of the scanned reference figure (third-party course
+  material; used during development, **not redistributed** in this repository; performed without
+  any computed-spectrum tracking prior) gives **drawn / computed ≈ 0.46–0.51 ± 0.11** over
+  T = 0.1–2 s (per-ζ means 0.43–0.50). The drawn curves end at T ≈ 3.2 s; no curves are drawn at
+  T ≥ 4 s.
 - The scan's caption («صاف : با Smoothing» — "smoothed") documents smoothing of the drawn curves.
   Smoothing explains visible shape effects (flattened peaks, uniformly spaced family), but **not**
   the near-uniform ≈ 0.5 level ratio at periods away from the spectral peaks. No amplitude factor,
@@ -80,5 +87,7 @@ the 386.4 unit convention, and the response extraction.
 - **Assumptions:** the acceleration column is in g (supported by the ≤ 0.6 % textbook agreement and
   the scan's "20% g" annotation); the scanned figure is the "Figure 18" being reconstructed (its
   caption identifies it as such).
-- **Not verified:** MATLAB rendering of Persian text (platform-dependent); the provenance and
-  redistribution rights of the scanned materials (see README).
+- **Not verified:** MATLAB rendering of Persian text (platform-dependent). The scanned reference
+  materials are third-party course material (owner-confirmed) and are **not redistributed** in this
+  repository; the §6 measurements are the independent digitization results recorded during
+  development and stand on their own.

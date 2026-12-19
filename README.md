@@ -2,8 +2,9 @@
 
 MATLAB reconstruction of *Figure 18*: the tripartite (pseudo-velocity) response spectrum of the
 **1940 El Centro, North–South** accelerogram for six damping ratios, computed with the exact
-**Nigam–Jennings** step solution. A scan of the original hand-drawn figure is included for visual
-comparison.
+**Nigam–Jennings** step solution. During development the computed spectra were compared against a
+scanned hand-drawn reference figure from course lecture notes; that scan is third-party course
+material and is **not** redistributed in this repository.
 
 **Engineering problem.** Characterizing the elastic seismic demand of a recorded ground motion: for
 each natural period and damping ratio of a single-degree-of-freedom (SDOF) system, compute the
@@ -17,11 +18,14 @@ tool in earthquake engineering.
 | `Figure18.m` | The MATLAB script — **required to run** |
 | `elcentro_NS.txt` | Input accelerogram used by the script — **required**: 2688 samples, Δt = 0.02 s, t = 0–53.74 s; column 1 = time (s), column 2 = acceleration (g) |
 | `METHOD.md` | Technical documentation: method, discretization, units, validation, limitations |
-| `Figure 18.png` | Scanned hand-drawn reference figure — comparison only, **not** the program output |
-| `طیف ترکیبی.pdf` | Scanned source material (lecture notes) containing the reference figure |
-| `elcentro.txt`, `elcentro_EW (1).txt`, `elcentro_UP (1).txt` | Other components/versions of the record archive — **not used** by the script |
+| `elcentro.txt`, `elcentro_EW (1).txt`, `elcentro_UP (1).txt` | Other components/versions of the record archive — **not used** by the script (provenance: see below) |
 
 Only `Figure18.m` + `elcentro_NS.txt` are needed to run the project.
+
+> The scanned reference figure and its source lecture notes were third-party course material, used
+> during development for visual comparison only. They are **not** part of this repository and are
+> not redistributed or redrawn here (old Git history may still contain them — see
+> "License, attribution and provenance").
 
 ## Requirements
 
@@ -68,27 +72,43 @@ values finite and positive. Maximum SDOF displacement u_max (in) at ζ = 2 %:
 
 ## Known limitations
 
-- The drawn curves of the scanned `Figure 18.png` sit at about **half the amplitude** of the
-  computed spectra (independently digitized: 0.46–0.51 ± 0.11 over T = 0.1–2 s). The scan's caption
-  documents smoothing of the drawn curves; no amplitude factor is documented anywhere, and the
-  level difference is **unresolved**. The script intentionally applies no scaling or smoothing —
-  see [`METHOD.md`](METHOD.md) §6.
+- The drawn curves of the scanned reference figure (course material used during development; **not
+  redistributed** here) sit at about **half the amplitude** of the computed spectra (independently
+  digitized: 0.46–0.51 ± 0.11 over T = 0.1–2 s). The reference's caption documents smoothing of the
+  drawn curves; no amplitude factor is documented anywhere, and the level difference is
+  **unresolved**. The script intentionally applies no scaling or smoothing — see
+  [`METHOD.md`](METHOD.md) §6.
 - Persian labels render with platform fonts; glyph quality depends on the OS/MATLAB font setup.
 - MATLAB rendering itself is verified only by the manual runs above; the development environment
   had no MATLAB (independent algorithm checks are documented in `METHOD.md` §5).
 
-## License and attribution
+## License, attribution and provenance
 
-No license file is included: by default the code remains all-rights-reserved pending the author's
-explicit licensing decision. The 1940 El Centro accelerogram is a historical strong-motion record
-distributed by public seismological archives. The scanned PDF and `Figure 18.png` are course/lecture
-materials whose redistribution terms are not documented in this repository; if a rights holder
-objects, they should be replaced by a citation. Recommended before wide publication: add an explicit
-license (e.g. MIT) for `Figure18.m` once the status of the scanned materials is confirmed.
+**Code and documentation.** No license file is included: by default `Figure18.m` and the
+documentation remain all-rights-reserved pending the author's explicit licensing decision.
+Recommended: add a license (e.g. MIT) scoped to the code and documentation only.
 
-## Reference figure (scan)
+**Input data.** The four waveform files are copies of publicly distributed data files from
+<http://www.vibrationdata.com/elcentro.htm> (El Centro, 18 May 1940, components NS/EW/UP, time (s)
+and acceleration (g)), established by exact data comparison:
 
-![Scanned hand-drawn reference: Figure 18 — tripartite response spectrum](Figure%2018.png)
+- `elcentro_NS.txt`, `elcentro_EW (1).txt`, `elcentro_UP (1).txt` are **byte-identical** to
+  `elcentro_NS.dat`, `elcentro_EW.dat`, `elcentro_UP.dat` distributed on that page (every sample
+  equal, max |Δ| = 0; only line endings differ). The page credits the Pacific Earthquake
+  Engineering Research Center (<http://peer.berkeley.edu/research/motions/>) and names CIT-SMARTS
+  (Caltech EERL, <http://www.eerl.caltech.edu/smarts/smarts.html>) as the original source; data
+  type "Corrected".
+- `elcentro.txt` is a reformatting of the 1559-point "Peknold Version" North–South record
+  distributed there as `elcentro.dat` (all 1559 values identical, plus one trailing zero sample at
+  t = 31.18 s).
 
-*Scanned reference (not program output). Note the documented amplitude difference under
-"Known limitations".*
+No explicit redistribution license was found on the distribution page; attribution is given here.
+
+**Removed course materials.** The scanned reference figure (`Figure 18.png`) and the lecture-notes
+PDF (`طیف ترکیبی.pdf`) were third-party course material (the professor's lecture notes), used
+during development for visual comparison only. They have been **removed from the repository tree**
+and are not redistributed or redrawn here. Old Git history may still contain these blobs; removing
+them from history would require a history rewrite or a fresh repository if a rights holder requests
+it.
+
+
