@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="ElCentro — a MATLAB reconstruction of the 1940 El Centro North–South elastic tripartite response spectrum using the Nigam–Jennings method.">
+  <title>ElCentro — Tripartite Response Spectrum</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ElCentro home"><span class="brand-mark">E</span><span>ELCENTRO<span class="brand-sub"> / SEISMIC RESPONSE</span></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#method">Method</a>
+      <a href="#validation">Validation</a>
+      <a href="#run">Run locally</a>
+      <a class="nav-cta" href="https://github.com/amirwf3-pixel/ElCentro">Source code ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> MATLAB · EARTHQUAKE ENGINEERING · OPEN SOURCE</div>
+      <h1>One ground motion.<br><em>Six response spectra.</em></h1>
+      <p class="lead">A reproducible reconstruction of the 1940 El Centro North–South elastic response spectrum, plotted on the classical tripartite logarithmic chart.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/amirwf3-pixel/ElCentro/blob/main/Figure18.m">View MATLAB script <span>↗</span></a>
+        <a class="button secondary" href="https://github.com/amirwf3-pixel/ElCentro/blob/main/METHOD.md">Read technical method</a>
+      </div>
+      <div class="hero-note">A research and coursework implementation — not a design code or certified engineering tool.</div>
+    </section>
+    <section class="metrics" aria-label="Analysis parameters">
+      <div><strong>0.01–10 s</strong><span>Period range</span></div>
+      <div><strong>241</strong><span>Log-spaced periods</span></div>
+      <div><strong>6</strong><span>Damping ratios</span></div>
+      <div><strong>0.001 s</strong><span>Integration step</span></div>
+    </section>
+    <section class="section" id="method">
+      <div class="section-kicker">01 / METHOD</div>
+      <div class="section-head"><h2>Exact step response.<br><em>Inspectable assumptions.</em></h2><p>The script applies the Nigam–Jennings recurrence to a piecewise-linear ground-motion history. The primary output is pseudo-velocity, with constant-displacement, velocity and acceleration guide diagonals.</p></div>
+      <div class="method-grid">
+        <article class="panel"><span class="panel-index">A</span><h3>Input record</h3><p>1940 Imperial Valley / El Centro, North–South component. 2,688 samples at 0.02 s intervals, with the original waveform intentionally excluded from this repository.</p></article>
+        <article class="panel"><span class="panel-index">B</span><h3>Numerical solution</h3><p>Linear interpolation to a 0.001 s internal step and exact Nigam–Jennings step coefficients for a linear SDOF oscillator.</p></article>
+        <article class="panel"><span class="panel-index">C</span><h3>Response quantities</h3><p>Spectral displacement, pseudo-velocity and pseudo-acceleration are calculated for damping ratios ζ = 0, 0.5, 1, 2, 5 and 10%.</p></article>
+      </div>
+    </section>
+    <section class="section validation" id="validation">
+      <div class="section-kicker">02 / VALIDATION</div>
+      <div class="section-head"><h2>Numerical evidence,<br><em>not unsupported claims.</em></h2><p>Independent checks are documented in the repository. MATLAB execution was confirmed by the project author; the maintenance environment does not include MATLAB.</p></div>
+      <div class="validation-grid">
+        <div class="validation-stat"><strong>≤ 0.6%</strong><span>Difference from Chopra textbook SDOF benchmark at ζ = 2%, T = 0.5 / 1 / 2 s.</span></div>
+        <div class="validation-stat"><strong>1.99 × 10⁻³</strong><span>Maximum relative difference against an independent RK4 reference integration.</span></div>
+        <div class="validation-stat"><strong>241 × 6</strong><span>Finite, positive pseudo-velocity spectrum matrix reported by the MATLAB run.</span></div>
+      </div>
+      <p class="caution"><strong>Known discrepancy:</strong> the digitized course reference figure has an unresolved amplitude difference from the computed spectrum. The implementation applies no undocumented scaling or smoothing. Details are in <a href="https://github.com/amirwf3-pixel/ElCentro/blob/main/METHOD.md#6-known-limitation-amplitude-difference-vs-the-scanned-reference">METHOD.md §6</a>.</p>
+    </section>
+    <section class="section run" id="run">
+      <div class="section-kicker">03 / RUN LOCALLY</div>
+      <div class="section-head"><h2>MATLAB on your machine.<br><em>No toolboxes required.</em></h2><p>This website is a project overview. The actual numerical analysis runs in MATLAB, not in the browser.</p></div>
+      <ol class="steps">
+        <li><span>01</span><div><h3>Get the input record</h3><p>Obtain <code>elcentro_NS.dat</code> from the source listed in the repository README and save it beside <code>Figure18.m</code> as <code>elcentro_NS.txt</code>.</p></div></li>
+        <li><span>02</span><div><h3>Open the script</h3><p>Open <code>Figure18.m</code> in MATLAB R2025a or compatible MATLAB release. Base MATLAB functions are sufficient.</p></div></li>
+        <li><span>03</span><div><h3>Run and inspect</h3><p>Run the script to calculate and plot six pseudo-velocity spectra on the tripartite log–log grid.</p></div></li>
+      </ol>
+      <div class="hero-actions"><a class="button primary" href="https://github.com/amirwf3-pixel/ElCentro">Repository and input instructions ↗</a><a class="button secondary" href="https://github.com/amirwf3-pixel/ElCentro/blob/main/LICENSE">MIT code license</a></div>
+    </section>
+    <section class="disclosure"><strong>Data and rights notice</strong><p>The accelerogram is third-party material with unconfirmed redistribution terms and is not included here. The MIT license covers only the repository owner's original code and documentation, not the waveform. The project is an educational/research implementation; users must independently assess assumptions and applicability.</p></section>
+  </main>
+  <footer><span>ELCENTRO / 1940 NS RESPONSE SPECTRUM</span><span>Built for reproducibility · <a href="https://github.com/amirwf3-pixel">amirwf3-pixel</a></span></footer>
+</body>
+</html>
