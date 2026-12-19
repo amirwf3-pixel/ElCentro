@@ -6,6 +6,9 @@ assumption or limitation.
 ## 1. Input record
 
 - File: `elcentro_NS.txt` — 1940 El Centro earthquake, North–South component.
+- **Distribution:** the accelerogram is intentionally **not** included in this repository
+  (the source states no redistribution terms). Obtain `elcentro_NS.dat` from the source
+  below and save it as `elcentro_NS.txt` next to `Figure18.m` (see README, "Input data").
 - **Provenance** (established by exact data comparison): byte-identical to `elcentro_NS.dat`
   distributed at <http://www.vibrationdata.com/elcentro.htm> (2688/2688 samples equal,
   max |Δ| = 0; only line endings differ). That page credits PEER
